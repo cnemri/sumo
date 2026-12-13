@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Sumo — Fuji Showdown</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48Y2lyY2xlIGZpbGw9IiMxNjEyMjIiIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIvPjxjaXJjbGUgZmlsbD0iI2U4MzkyYyIgY3g9IjUwIiBjeT0iNDMiIHI9IjI4Ii8+PHBhdGggZmlsbD0iI2ZmZjVjZSIgZD0iTTEwIDcyTDQxIDQwSDU4TDkwIDcySDcxTDU3IDU2IDUxIDYzIDQ0IDU0IDI4IDcyWiIvPjwvc3ZnPgo="
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="land"></div>
+    <canvas id="game" aria-label="3D sumo match in a mountain shrine courtyard"></canvas>
+    <div id="shade"></div>
+    <header id="hud">
+      <div class="fighter" id="kai">
+        <div class="avatar"><img alt="" /></div>
+        <div class="stats">
+          <div class="name">
+            <strong>Kai</strong><b>You</b>
+            <div class="score"><i></i><i></i></div>
+          </div>
+          <div
+            class="meter"
+            role="meter"
+            aria-label="Your stamina"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div></div>
+          </div>
+        </div>
+      </div>
+      <div id="clock"><small>Round 1</small><span>60</span></div>
+      <div class="fighter" id="tora">
+        <div class="avatar"><img alt="" /></div>
+        <div class="stats">
+          <div class="name">
+            <strong>Tora</strong><b>CPU</b>
+            <div class="score"><i></i><i></i></div>
+          </div>
+          <div
+            class="meter"
+            role="meter"
+            aria-label="Opponent stamina"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="call" aria-live="polite"></div>
+      <div id="action">
+        <button class="brush" id="start">
+          <svg viewBox="0 0 24 24"><path d="M5 2L22 12 5 22Z" /></svg><span>Start bout</span>
+        </button>
+      </div>
+      <div id="result" hidden>
+        <small></small><strong></strong>
+        <div></div>
+      </div>
+      <div id="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+        <div><kbd>Space</kbd> Push</div>
+        <div><kbd>Shift</kbd> Charge</div>
+        <div><kbd>E</kbd> Brace</div>
+      </div>
+      <div id="touch">
+        <div id="stick" aria-label="Move"><i></i></div>
+        <button data-key="KeyE">Brace</button><button data-key="ShiftLeft">Charge</button
+        ><button data-key="Space">Push</button>
+      </div>
+      <button class="icon" id="help" aria-label="How to play" title="How to play">?</button>
+      <aside>
+        <button class="icon" id="sound" aria-label="Mute sound" title="Mute sound">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+            <path id="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5a10 10 0 0 1 0 14" />
+            <path id="mute" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button class="icon" id="pause" aria-label="Pause game" title="Pause game (Esc)">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4" /></svg>
+        </button>
+      </aside>
+      <dialog id="menu">
+        <h1></h1>
+        <div id="instructions">
+          <p>
+            Force Tora outside the straw circle. Win two rounds to take the match. At the bell, the
+            wrestler closer to the center wins.
+          </p>
+          <dl>
+            <dt>Move</dt>
+            <dd>Use WASD, the arrow keys, or the joystick. Kai turns to face Tora automatically.</dd>
+            <dt>Push</dt>
+            <dd>Press Space for a quick shove at close range.</dd>
+            <dt>Charge</dt>
+            <dd>Press Shift to rush forward. A miss can carry you out of the ring.</dd>
+            <dt>Brace</dt>
+            <dd>Hold E to resist a hit. Brace just before impact to counter.</dd>
+          </dl>
+          <p>The colored bars show stamina. Let it recover between attacks.</p>
+        </div>
+        <button class="brush" id="resume">Resume</button>
+        <button class="link" id="restart">Restart match</button>
+        <button class="link" id="learn">How to play</button>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
